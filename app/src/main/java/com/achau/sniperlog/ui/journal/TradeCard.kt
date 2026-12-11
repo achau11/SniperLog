@@ -42,7 +42,6 @@ fun TradeCard(
     }
 }
 
-// TODO: pass Locale explicitly. fr-CA phones would show "2,0" instead of "2.0"
 
 @Composable
 private fun TradeHeader(entry: TradeEntry) {
