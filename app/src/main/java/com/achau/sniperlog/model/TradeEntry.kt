@@ -11,14 +11,14 @@ data class TradeEntry(
     val id: Int,
     val symbol: String,
     val direction: Direction,
-    val entry: Double,
-    val stop: Double,
-    val target: Double,
+    val entryPrice: Double,
+    val stopPrice: Double,
+    val targetPrice: Double,
     val resultR: Double,
     val session: Session,
 ) {
     init {
-        require(entry != stop) { "Stop can't equal entry" }
+        require(entryPrice != stopPrice) { "Stop can't equal entry" }
     }
 
     val outcome: Outcome
@@ -29,5 +29,5 @@ data class TradeEntry(
         }
 
     val plannedR: Double
-        get() = abs(target - entry) / abs(entry - stop)
+        get() = abs(targetPrice - entryPrice) / abs(entryPrice - stopPrice)
 }
