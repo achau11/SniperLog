@@ -18,6 +18,8 @@ import com.achau.sniperlog.model.Session
 import com.achau.sniperlog.model.TradeEntry
 import com.achau.sniperlog.model.sampleEntries
 import com.achau.sniperlog.ui.theme.SniperLogTheme
+import java.util.Locale
+import kotlin.math.abs
 
 @Composable
 fun TradeCard(
@@ -62,7 +64,7 @@ private fun TradeHeader(entry: TradeEntry) {
             )
         }
         Text(
-            text = "${entry.resultR}R",
+            text = formatR(entry.resultR),
             style = MaterialTheme.typography.titleMedium,
         )
     }
@@ -86,7 +88,7 @@ private fun TradeDetails(entry: TradeEntry) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = "${entry.plannedR}R",
+                text = formatR(entry.plannedR),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -111,6 +113,12 @@ private fun LabeledValue(
             style = MaterialTheme.typography.bodyLarge,
         )
     }
+}
+
+private fun formatR(r: Double): String = when {
+    r > 0.0 -> "+%.1fR".format(Locale.ROOT, r)
+    r < 0.0 -> "−%.1fR".format(Locale.ROOT, abs(r))
+    else -> "0.0R"
 }
 
 private val Direction.label: String
@@ -139,5 +147,13 @@ private fun TradeCardExpandedPreview() {
 private fun TradeCardCollapsedPreview() {
     SniperLogTheme {
         TradeCard(entry = sampleEntries[0], expanded = false, onClick = {})
+    }
+}
+
+@Preview(name = "Loss", showBackground = true)
+@Composable
+private fun TradeCardLossPreview() {
+    SniperLogTheme {
+        TradeCard(entry = sampleEntries[1], expanded = false, onClick = {})
     }
 }
