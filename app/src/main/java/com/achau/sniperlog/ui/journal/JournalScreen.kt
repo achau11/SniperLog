@@ -7,6 +7,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -19,6 +23,7 @@ fun JournalScreen(
     entries: List<TradeEntry>,
     modifier: Modifier = Modifier,
 ) {
+    var expandedIds by rememberSaveable { mutableStateOf(setOf<Int>()) }
     val totalR = entries.sumOf { it.resultR }
 
     LazyColumn(
@@ -35,8 +40,14 @@ fun JournalScreen(
         items(entries, key = { it.id }) { entry ->
             TradeCard(
                 entry = entry,
-                expanded = false,
-                onClick = {},
+                expanded = entry.id in expandedIds,
+                onClick = {
+                    expandedIds = if (entry.id in expandedIds) {
+                        expandedIds - entry.id
+                    } else {
+                        expandedIds + entry.id
+                    }
+                },
             )
         }
     }
