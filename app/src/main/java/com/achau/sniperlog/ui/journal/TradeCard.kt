@@ -18,8 +18,6 @@ import com.achau.sniperlog.model.Session
 import com.achau.sniperlog.model.TradeEntry
 import com.achau.sniperlog.model.sampleEntries
 import com.achau.sniperlog.ui.theme.SniperLogTheme
-import java.util.Locale
-import kotlin.math.abs
 
 @Composable
 fun TradeCard(
@@ -113,12 +111,6 @@ private fun LabeledValue(
             style = MaterialTheme.typography.bodyLarge,
         )
     }
-}
-
-private fun formatR(r: Double): String = when {
-    r > 0.0 -> "+%.1fR".format(Locale.ROOT, r)
-    r < 0.0 -> "−%.1fR".format(Locale.ROOT, abs(r))
-    else -> "0.0R"
 }
 
 private val Direction.label: String
