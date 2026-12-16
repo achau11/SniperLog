@@ -8,26 +8,26 @@ enum class Outcome { WIN, LOSS, BREAKEVEN }
 
 
 data class TradeEntry(
-    val id: Int,
-    val symbol: String,
-    val direction: Direction,
-    val entryPrice: Double,
-    val stopPrice: Double,
-    val targetPrice: Double,
-    val resultR: Double,
-    val session: Session,
+   val id: Int,
+   val symbol: String,
+   val direction: Direction,
+   val entryPrice: Double,
+   val stopPrice: Double,
+   val targetPrice: Double,
+   val resultR: Double,
+   val session: Session,
 ) {
-    init {
-        require(entryPrice != stopPrice) { "Stop can't equal entry" }
-    }
+   init {
+      require(entryPrice != stopPrice) { "Stop can't equal entry" }
+   }
 
-    val outcome: Outcome
-        get() = when {
-            resultR > 0.0 -> Outcome.WIN
-            resultR < 0.0 -> Outcome.LOSS
-            else -> Outcome.BREAKEVEN
-        }
+   val outcome: Outcome
+      get() = when {
+         resultR > 0.0 -> Outcome.WIN
+         resultR < 0.0 -> Outcome.LOSS
+         else -> Outcome.BREAKEVEN
+      }
 
-    val plannedR: Double
-        get() = abs(targetPrice - entryPrice) / abs(entryPrice - stopPrice)
+   val plannedR: Double
+      get() = abs(targetPrice - entryPrice) / abs(entryPrice - stopPrice)
 }
