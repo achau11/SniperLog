@@ -21,131 +21,131 @@ import com.achau.sniperlog.ui.theme.SniperLogTheme
 
 @Composable
 fun TradeCard(
-    entry: TradeEntry,
-    expanded: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
+   entry: TradeEntry,
+   expanded: Boolean,
+   onClick: () -> Unit,
+   modifier: Modifier = Modifier,
 ) {
-    Card(
-        onClick = onClick,
-        modifier = modifier.fillMaxWidth(),
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            TradeHeader(entry)
-            if (expanded) {
-                TradeDetails(entry)
-            }
-        }
-    }
+   Card(
+      onClick = onClick,
+      modifier = modifier.fillMaxWidth(),
+   ) {
+      Column(
+         modifier = Modifier.padding(16.dp),
+         verticalArrangement = Arrangement.spacedBy(12.dp),
+      ) {
+         TradeHeader(entry)
+         if (expanded) {
+            TradeDetails(entry)
+         }
+      }
+   }
 }
 
 
 @Composable
 private fun TradeHeader(entry: TradeEntry) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = "${entry.symbol} · ${entry.direction.label}",
-                style = MaterialTheme.typography.titleMedium,
-            )
-            Text(
-                text = entry.session.label,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        Text(
-            text = formatR(entry.resultR),
+   Row(
+      modifier = Modifier.fillMaxWidth(),
+      horizontalArrangement = Arrangement.spacedBy(8.dp),
+      verticalAlignment = Alignment.CenterVertically,
+   ) {
+      Column(modifier = Modifier.weight(1f)) {
+         Text(
+            text = "${entry.symbol} · ${entry.direction.label}",
             style = MaterialTheme.typography.titleMedium,
-        )
-    }
+         )
+         Text(
+            text = entry.session.label,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+         )
+      }
+      Text(
+         text = formatR(entry.resultR),
+         style = MaterialTheme.typography.titleMedium,
+      )
+   }
 }
 
 @Composable
 private fun TradeDetails(entry: TradeEntry) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            LabeledValue("Entry", "${entry.entryPrice}", Modifier.weight(1f))
-            LabeledValue("Stop", "${entry.stopPrice}", Modifier.weight(1f))
-            LabeledValue("Target", "${entry.targetPrice}", Modifier.weight(1f))
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Text(
-                text = "Planned",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(
-                text = formatR(entry.plannedR),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
+   Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+      Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+         LabeledValue("Entry", "${entry.entryPrice}", Modifier.weight(1f))
+         LabeledValue("Stop", "${entry.stopPrice}", Modifier.weight(1f))
+         LabeledValue("Target", "${entry.targetPrice}", Modifier.weight(1f))
+      }
+      Row(
+         modifier = Modifier.fillMaxWidth(),
+         horizontalArrangement = Arrangement.SpaceBetween,
+      ) {
+         Text(
+            text = "Planned",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+         )
+         Text(
+            text = formatR(entry.plannedR),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+         )
+      }
+   }
 }
 
 @Composable
 private fun LabeledValue(
-    label: String,
-    value: String,
-    modifier: Modifier = Modifier,
+   label: String,
+   value: String,
+   modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Text(
-            text = value,
-            style = MaterialTheme.typography.bodyLarge,
-        )
-    }
+   Column(modifier = modifier) {
+      Text(
+         text = label,
+         style = MaterialTheme.typography.bodySmall,
+         color = MaterialTheme.colorScheme.onSurfaceVariant,
+      )
+      Text(
+         text = value,
+         style = MaterialTheme.typography.bodyLarge,
+      )
+   }
 }
 
 private val Direction.label: String
-    get() = when (this) {
-        Direction.LONG -> "Long"
-        Direction.SHORT -> "Short"
-    }
+   get() = when (this) {
+      Direction.LONG -> "Long"
+      Direction.SHORT -> "Short"
+   }
 
 private val Session.label: String
-    get() = when (this) {
-        Session.ASIAN -> "Asian"
-        Session.LONDON -> "London"
-        Session.NEW_YORK -> "New York"
-    }
+   get() = when (this) {
+      Session.ASIAN -> "Asian"
+      Session.LONDON -> "London"
+      Session.NEW_YORK -> "New York"
+   }
 
 @Preview(name = "Expanded", showBackground = true)
 @Composable
 private fun TradeCardExpandedPreview() {
-    SniperLogTheme {
-        TradeCard(entry = sampleEntries[0], expanded = true, onClick = {})
-    }
+   SniperLogTheme {
+      TradeCard(entry = sampleEntries[0], expanded = true, onClick = {})
+   }
 }
 
 @Preview(name = "Collapsed", showBackground = true)
 @Composable
 private fun TradeCardCollapsedPreview() {
-    SniperLogTheme {
-        TradeCard(entry = sampleEntries[0], expanded = false, onClick = {})
-    }
+   SniperLogTheme {
+      TradeCard(entry = sampleEntries[0], expanded = false, onClick = {})
+   }
 }
 
 @Preview(name = "Loss", showBackground = true)
 @Composable
 private fun TradeCardLossPreview() {
-    SniperLogTheme {
-        TradeCard(entry = sampleEntries[1], expanded = false, onClick = {})
-    }
+   SniperLogTheme {
+      TradeCard(entry = sampleEntries[1], expanded = false, onClick = {})
+   }
 }

@@ -20,43 +20,43 @@ import com.achau.sniperlog.ui.theme.SniperLogTheme
 
 @Composable
 fun JournalScreen(
-    entries: List<TradeEntry>,
-    modifier: Modifier = Modifier,
+   entries: List<TradeEntry>,
+   modifier: Modifier = Modifier,
 ) {
-    var expandedIds by rememberSaveable { mutableStateOf(setOf<Int>()) }
-    val totalR = entries.sumOf { it.resultR }
+   var expandedIds by rememberSaveable { mutableStateOf(setOf<Int>()) }
+   val totalR = entries.sumOf { it.resultR }
 
-    LazyColumn(
-        modifier = modifier,
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        item {
-            Text(
-                text = "Total R: ${formatR(totalR)}",
-                style = MaterialTheme.typography.titleMedium,
-            )
-        }
-        items(entries, key = { it.id }) { entry ->
-            TradeCard(
-                entry = entry,
-                expanded = entry.id in expandedIds,
-                onClick = {
-                    expandedIds = if (entry.id in expandedIds) {
-                        expandedIds - entry.id
-                    } else {
-                        expandedIds + entry.id
-                    }
-                },
-            )
-        }
-    }
+   LazyColumn(
+      modifier = modifier,
+      contentPadding = PaddingValues(16.dp),
+      verticalArrangement = Arrangement.spacedBy(12.dp),
+   ) {
+      item {
+         Text(
+            text = "Total R: ${formatR(totalR)}",
+            style = MaterialTheme.typography.titleMedium,
+         )
+      }
+      items(entries, key = { it.id }) { entry ->
+         TradeCard(
+            entry = entry,
+            expanded = entry.id in expandedIds,
+            onClick = {
+               expandedIds = if (entry.id in expandedIds) {
+                  expandedIds - entry.id
+               } else {
+                  expandedIds + entry.id
+               }
+            },
+         )
+      }
+   }
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun JournalScreenPreview() {
-    SniperLogTheme {
-        JournalScreen(entries = sampleEntries)
-    }
+   SniperLogTheme {
+      JournalScreen(entries = sampleEntries)
+   }
 }
