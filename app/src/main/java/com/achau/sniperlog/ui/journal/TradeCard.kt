@@ -17,6 +17,7 @@ import com.achau.sniperlog.model.Direction
 import com.achau.sniperlog.model.Session
 import com.achau.sniperlog.model.TradeEntry
 import com.achau.sniperlog.model.sampleEntries
+import com.achau.sniperlog.ui.theme.JetBrainsMono
 import com.achau.sniperlog.ui.theme.SniperLogTheme
 
 @Composable
@@ -64,6 +65,7 @@ private fun TradeHeader(entry: TradeEntry) {
       Text(
          text = formatR(entry.resultR),
          style = MaterialTheme.typography.titleMedium,
+         fontFamily = JetBrainsMono
       )
    }
 }
@@ -89,6 +91,7 @@ private fun TradeDetails(entry: TradeEntry) {
             text = formatR(entry.plannedR),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontFamily = JetBrainsMono
          )
       }
    }
@@ -109,6 +112,7 @@ private fun LabeledValue(
       Text(
          text = value,
          style = MaterialTheme.typography.bodyLarge,
+         fontFamily = JetBrainsMono
       )
    }
 }
