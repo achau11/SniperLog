@@ -3,6 +3,7 @@ package com.achau.sniperlog.ui.theme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 
 //TODO: Dark scheme
 
@@ -24,13 +25,13 @@ private val LightColorScheme = lightColorScheme(
 )
 
 @Composable
-fun SniperLogTheme(
-   content: @Composable () -> Unit
-) {
-   MaterialTheme(
-      colorScheme = LightColorScheme,
-      typography = Typography,
-      content = content
-   )
+fun SniperLogTheme(content: @Composable () -> Unit) {
+   CompositionLocalProvider(LocalTradeColors provides LightTradeColors) {
+      MaterialTheme(
+         colorScheme = LightColorScheme,
+         typography = Typography,
+         content = content
+      )
+   }
 }
 

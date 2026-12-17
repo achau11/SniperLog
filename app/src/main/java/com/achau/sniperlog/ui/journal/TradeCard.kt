@@ -14,11 +14,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.achau.sniperlog.model.Direction
+import com.achau.sniperlog.model.Outcome
 import com.achau.sniperlog.model.Session
 import com.achau.sniperlog.model.TradeEntry
 import com.achau.sniperlog.model.sampleEntries
 import com.achau.sniperlog.ui.theme.JetBrainsMono
+import com.achau.sniperlog.ui.theme.OutcomeColors
 import com.achau.sniperlog.ui.theme.SniperLogTheme
+import com.achau.sniperlog.ui.theme.TradeColors
+import com.achau.sniperlog.ui.theme.tradeColors
 
 @Composable
 fun TradeCard(
@@ -43,9 +47,10 @@ fun TradeCard(
    }
 }
 
-
 @Composable
 private fun TradeHeader(entry: TradeEntry) {
+   val outcomeColors = MaterialTheme.tradeColors.forOutcome(entry.outcome)
+
    Row(
       modifier = Modifier.fillMaxWidth(),
       horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -62,10 +67,12 @@ private fun TradeHeader(entry: TradeEntry) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
          )
       }
+
       Text(
          text = formatR(entry.resultR),
          style = MaterialTheme.typography.titleMedium,
-         fontFamily = JetBrainsMono
+         fontFamily = JetBrainsMono,
+         color = outcomeColors.text,
       )
    }
 }
@@ -116,6 +123,13 @@ private fun LabeledValue(
       )
    }
 }
+
+private fun TradeColors.forOutcome(outcome: Outcome): OutcomeColors =
+   when (outcome) {
+      Outcome.WIN -> win
+      Outcome.LOSS -> loss
+      Outcome.BREAKEVEN -> be
+   }
 
 private val Direction.label: String
    get() = when (this) {
