@@ -6,18 +6,22 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-data class OutcomeColors(val background: Color, val text: Color)
+data class OutcomeColors(
+   val background: Color,
+   val text: Color,
+   val inverse: Color,
+)
 
 data class TradeColors(
    val win: OutcomeColors,
    val loss: OutcomeColors,
-   val be: OutcomeColors
+   val be: OutcomeColors,
 )
 
 val LightTradeColors = TradeColors(
-   win = OutcomeColors(background = BlueSoft, text = Blue),
-   loss = OutcomeColors(background = PaperSoft, text = Maroon),
-   be = OutcomeColors(background = Gray, text = Ink)
+   win = OutcomeColors(background = BlueSoft, text = Blue, inverse = SkyBlue),
+   loss = OutcomeColors(background = PaperSoft, text = Maroon, inverse = Orange),
+   be = OutcomeColors(background = Gray, text = Ink, inverse = Slate),
 )
 
 val LocalTradeColors = staticCompositionLocalOf { LightTradeColors }
